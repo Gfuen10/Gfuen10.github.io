@@ -3,26 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Glenn Fuentes — personal interests, projects, and a growing interest in cybersecurity.">
-<title>Glenn Fuentes | Portfolio</title>
+<meta name="description" content="Glenn Fuentes, cybersecurity student at FIU. Projects in cloud security monitoring, SIEM detection, and Python security tooling.">
+<title>Glenn Fuentes | Cybersecurity Portfolio</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23334550'/%3E%3Ctext x='5' y='27' font-family='Arial' font-size='20' font-weight='bold' fill='white'%3EGF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
-<header><a class="name" href="#home">Glenn Fuentes</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
+
+<header>
+  <a class="name" href="#home">Glenn Fuentes</a>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
 <main id="main">
-<section class="intro" id="home"><p class="hello">Welcome to my personal portfolio</p><h1>Hey, I’m Glenn.</h1><p class="intro-text">Exploring cybersecurity and learning along the way.</p><p class="muted">A place for my interests, the things I’m learning, and the projects I build as I go.</p><a class="text-link" href="#about">More about me</a></section>
-<section id="about"><h2>About me</h2><p>Hi, I’m Glenn Fuentes. I’m interested in cybersecurity and still exploring where I want to go within the field. I’m also the Vice-President of CyberClaws @ FIU.</p><p>Cybersecurity interests me because so much of our everyday lives depends on technology. I want to understand how those systems work and how we can better protect them.</p><p>Alongside that interest, I’m developing my programming skills and learning how to make things of my own. This website is one of my first steps.</p></section>
-<section id="projects"><h2>Projects</h2>
-<article class="experience"><div><h3>Personal portfolio</h3><p class="muted">HTML · CSS</p><p class="project-description">This is my first personal website. I made it to introduce myself, share my interests, document what I’m learning, and showcase the projects I build along the way.</p><a class="text-link" href="https://github.com/Gfuen10/Portfolio">View source on GitHub</a></div></article>
+
+<section class="intro" id="home">
+  <p class="hello">Cybersecurity student · Florida International University</p>
+  <h1>Hey, I’m Glenn.</h1>
+  <p class="intro-text">I build hands-on security labs, write detections, and document what I find.</p>
+  <p class="muted">Most recently, I set up a cloud honeypot in Azure. It caught 1,276 real brute-force login attempts, and I detected and triaged them in Microsoft Sentinel.</p>
+  <div class="intro-links">
+    <a class="button" href="#projects">See my projects</a>
+    <a class="text-link" href="https://github.com/Gfuen10">GitHub</a>
+    <a class="text-link" href="https://www.linkedin.com/in/fuentes-glenn/">LinkedIn</a>
+  </div>
 </section>
-<section id="skills"><h2>Skills I’m developing</h2><div class="skill-list"><span>Python</span><span>Java</span><span>HTML</span><span>Lua</span></div></section>
-<section id="contact"><h2>Let’s connect</h2><p>Find me on LinkedIn or follow my work on GitHub.</p><div class="social-links"><a href="https://www.linkedin.com/in/fuentes-glenn/">LinkedIn</a><a href="https://github.com/Gfuen10">GitHub</a></div></section>
+
+<section id="about">
+  <h2>About me</h2>
+  <p>I’m a cybersecurity major at FIU and Vice President of CyberClaws, FIU’s cybersecurity club. Right now I’m focused on defensive security: collecting logs, writing detections, and investigating alerts. I’m still exploring the rest of the field, too.</p>
+  <p>I learn best by building things and writing them up. Each project here has a GitHub repo that shows what I did, what went wrong, and what I’d do differently next time.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="experience featured">
+    <div class="project-head">
+      <h3>Azure Sentinel Honeypot &amp; SIEM Lab</h3>
+      <span class="date">Nov 2026</span>
+    </div>
+    <p class="muted">Microsoft Azure · Microsoft Sentinel · Log Analytics · KQL · MITRE ATT&amp;CK</p>
+
+    <ul class="stats" aria-label="Project results">
+      <li><strong>1,276</strong><span>failed RDP logins captured</span></li>
+      <li><strong>7</strong><span>attacker IPs</span></li>
+      <li><strong>10</strong><span>incidents triaged and resolved</span></li>
+      <li><strong>0</strong><span>successful compromises</span></li>
+    </ul>
+
+    <ul>
+      <li>Deployed an intentionally exposed Windows 10 VM in Azure and forwarded its security logs to Log Analytics and Microsoft Sentinel. Before trusting the quiet periods, I confirmed the logs were arriving with test logins and port checks.</li>
+      <li>Wrote a scheduled analytics rule mapped to MITRE ATT&amp;CK T1110 (Brute Force) that ran every 15 minutes and opened 10 incidents. I investigated each one, classified it as a true positive, and closed it.</li>
+      <li>Told apart a 1,181-attempt brute-force burst and a password-spraying run (39 usernames, one attempt each). I also wrote a hunting query to confirm no attacker ever logged in.</li>
+      <li>Added location data to attacker IPs with a Geo-IP watchlist and showed the results on an attack-map dashboard.</li>
+    </ul>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/Gfuen10/azure-sentinel-honeypot-lab/main/screenshots/15-geoip-attack-map-final.png" alt="Microsoft Sentinel attack map showing failed RDP logins by location, led by Maarn, Netherlands with 1,181 attempts" loading="lazy">
+      <figcaption>Attack map of failed logins by source location. Geolocation shows where an IP is hosted, not where the attacker is.</figcaption>
+    </figure>
+
+    <p class="note">Based on Josh Madakor’s Sentinel home-lab tutorial. The detection rule, pipeline checks, hunting queries, and incident triage are my own additions.</p>
+    <a class="text-link" href="https://github.com/Gfuen10/azure-sentinel-honeypot-lab">Read the full write-up on GitHub</a>
+  </article>
+
+  <article class="experience">
+    <div class="project-head">
+      <h3>Security Log Analyzer</h3>
+      <span class="date">Oct 2026 – Present</span>
+    </div>
+    <p class="muted">Python · CSV</p>
+    <p class="project-description">A Python tool that reads authentication logs from CSV files and counts failed logins for each IP. It flags likely brute-force activity once an IP passes a set number of failures, and raises a higher-priority alert when a failed IP later logs in successfully.</p>
+    <!-- Once this project is on GitHub, uncomment the link below:
+    <a class="text-link" href="https://github.com/Gfuen10/Security-Log-Analyzer">View source on GitHub</a>
+    -->
+  </article>
+
+  <article class="experience">
+    <div class="project-head">
+      <h3>Scripture Tracker</h3>
+      <span class="date">Oct 2026 – Present</span>
+    </div>
+    <p class="muted">Python · JSON · Git</p>
+    <p class="project-description">A Python app for logging Bible readings by book, chapter, and verse, with study notes. It uses reusable functions, dictionaries, and exception handling. Personal data stays out of the public repo through Git.</p>
+    <a class="text-link" href="https://github.com/Gfuen10/scripture-tracker">View source on GitHub</a>
+  </article>
+
+  <article class="experience">
+    <div class="project-head">
+      <h3>This portfolio</h3>
+      <span class="date">Oct 2026 – Present</span>
+    </div>
+    <p class="muted">HTML · CSS · GitHub Pages</p>
+    <p class="project-description">A hand-coded, responsive site hosted on GitHub Pages. I update it as I finish new projects.</p>
+    <a class="text-link" href="https://github.com/Gfuen10/Portfolio">View source on GitHub</a>
+  </article>
+</section>
+
+<section id="experience">
+  <h2>Experience &amp; training</h2>
+
+  <article class="experience">
+    <div class="project-head">
+      <h3>Vice President, CyberClaws at FIU</h3>
+      <span class="date">Aug 2026 – Present</span>
+    </div>
+    <ul>
+      <li>Prepare and lead live walkthroughs of TryHackMe CTF challenges, including Agent T and RootMe.</li>
+      <li>Explain Linux commands, reconnaissance tools, and problem-solving approaches to beginner members.</li>
+      <li>Work with club leadership to plan activities that get harder as members build skills.</li>
+    </ul>
+  </article>
+
+  <article class="experience">
+    <div class="project-head">
+      <h3>Intro to Cybersecurity, CodePath</h3>
+      <span class="date">Sep 2026 – Present</span>
+    </div>
+    <p class="project-description">A 10-week hands-on program covering password cracking, SSH, DNS security, malware detection, steganography, and reconnaissance. Labs use John the Ripper, CyberChef, Steghide, the Social-Engineer Toolkit, and Shodan.</p>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill-groups">
+    <div>
+      <h3>Security &amp; cloud</h3>
+      <div class="skill-list"><span>Microsoft Sentinel</span><span>Microsoft Azure</span><span>Log Analytics</span><span>KQL</span><span>MITRE ATT&amp;CK</span><span>Incident triage</span></div>
+    </div>
+    <div>
+      <h3>Security tools</h3>
+      <div class="skill-list"><span>Nmap</span><span>CyberChef</span><span>John the Ripper</span><span>Steghide</span><span>Shodan</span></div>
+    </div>
+    <div>
+      <h3>Programming</h3>
+      <div class="skill-list"><span>Python</span><span>Java (beginner)</span><span>HTML &amp; CSS</span><span>Lua</span></div>
+    </div>
+    <div>
+      <h3>Developer tools</h3>
+      <div class="skill-list"><span>Git &amp; GitHub</span><span>WSL</span><span>PowerShell</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s connect</h2>
+  <p>I’m looking for internships and entry-level opportunities in cybersecurity. The best way to reach me is LinkedIn.</p>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/fuentes-glenn/">LinkedIn</a>
+    <a href="https://github.com/Gfuen10">GitHub</a>
+  </div>
+</section>
+
 </main>
-<footer><span>© Glenn Fuentes</span><a href="#home">Back to top</a></footer>
+
+<footer><span>© 2026 Glenn Fuentes</span><a href="#home">Back to top</a></footer>
 </div>
 </body>
 </html>
-
